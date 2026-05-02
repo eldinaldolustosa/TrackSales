@@ -50,8 +50,49 @@ cp .env.example .env
 
 - `PORT`
 - `MONGODB_URI`
+- `MONGODB_DATABASE` (padrao: `TrackSalesDB`)
+- `MONGODB_USER` (opcional)
+- `MONGODB_PASSWORD` (opcional)
+- `MONGODB_AUTH_SOURCE` (padrao: `admin`)
 - `JWT_SECRET`
 - `BASE_URL`
+
+### Conexao com MongoDB
+
+Defina `MONGODB_URI` de acordo com o tipo de banco que voce esta usando:
+
+- MongoDB local:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DATABASE=TrackSalesDB
+```
+
+- MongoDB Atlas:
+
+```env
+MONGODB_URI=mongodb+srv://<usuario>:<senha>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+MONGODB_DATABASE=TrackSalesDB
+```
+
+- Com credenciais informadas separadamente (ex.: via linha de comando):
+
+```env
+MONGODB_URI=mongodb+srv://<cluster>.mongodb.net/?retryWrites=true&w=majority
+MONGODB_USER=<usuario>
+MONGODB_PASSWORD=<senha>
+MONGODB_AUTH_SOURCE=admin
+MONGODB_DATABASE=TrackSalesDB
+```
+
+Observacao: a API sempre conecta no banco `TrackSalesDB` via `MONGODB_DATABASE`. Se o banco ainda nao existir, ele sera criado automaticamente pelo MongoDB no primeiro insert.
+
+Checklist rapido para evitar erro de conexao:
+
+- No Atlas, libere o IP do cliente em *Network Access*.
+- No Atlas, garanta que o usuario/senha em `Database Access` estao corretos.
+- Em senha com caracteres especiais (`@`, `#`, `/`), use URL encode.
+- Em banco local, confirme se o servico MongoDB esta ativo.
 
 ## Scripts
 
